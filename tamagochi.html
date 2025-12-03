@@ -1,0 +1,1494 @@
+<!-- ===== ВЫРАСТИ БУХГАЛТЕРА — ТАМАГОЧИ ===== -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+
+  .tama-container {
+    --bg-warm: #f5f0e6;
+    --bg-card: #faf8f3;
+    --primary: #6b8e6b;
+    --primary-light: #8fae8f;
+    --accent-gold: #d4af37;
+    --accent-gold-light: #e6c860;
+    --text-dark: #3d3d3d;
+    --text-muted: #7a7a7a;
+    --border-soft: #e0dcd3;
+    --shadow-warm: rgba(139, 119, 90, 0.15);
+  }
+
+  .tama-container *,
+  .tama-container *::before,
+  .tama-container *::after {
+    box-sizing: border-box;
+  }
+
+  .tama-container {
+    margin: 0 auto;
+    padding: 30px 24px;
+    max-width: 800px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: var(--bg-warm);
+    color: var(--text-dark);
+    border-radius: 20px;
+    position: relative;
+    background-image: 
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 30px,
+        rgba(0,0,0,0.02) 30px,
+        rgba(0,0,0,0.02) 31px
+      );
+  }
+
+  /* Заголовок */
+  .tama-header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .tama-title {
+    margin: 0;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.02em;
+  }
+
+  .tama-subtitle {
+    margin: 8px 0 0;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  /* Статы */
+  .tama-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 600px) {
+    .tama-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .tama-stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    padding: 14px 16px;
+    border-radius: 14px;
+    box-shadow: 0 3px 10px var(--shadow-warm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .tama-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px var(--shadow-warm);
+  }
+
+  .tama-stat-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .tama-stat-icon {
+    font-size: 1.3rem;
+    line-height: 1;
+  }
+
+  .tama-stat-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    letter-spacing: 0.03em;
+  }
+
+  .tama-stat-bar-bg {
+    height: 12px;
+    background: #ebe6db;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border-soft);
+  }
+
+  .tama-stat-bar-fill {
+    height: 100%;
+    border-radius: 5px;
+    background: var(--accent-gold);
+    transition: width 0.4s ease;
+    position: relative;
+  }
+
+  .tama-stat-bar-fill::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    right: 4px;
+    height: 3px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 2px;
+  }
+
+  .tama-stat-value {
+    text-align: right;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Критически низкий стат */
+  .tama-stat-card.critical {
+    border-color: #c9a06b;
+    animation: gentle-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes gentle-pulse {
+    0%, 100% { box-shadow: 0 3px 10px var(--shadow-warm); }
+    50% { box-shadow: 0 3px 18px rgba(212, 175, 55, 0.3); }
+  }
+
+  /* Статус */
+  .tama-status {
+    text-align: center;
+    padding: 12px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    color: var(--text-muted);
+    box-shadow: 0 2px 8px var(--shadow-warm);
+  }
+
+  .tama-status-mood {
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  /* Canvas контейнер */
+  .tama-canvas-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+
+  .tama-canvas-frame {
+    background: var(--bg-card);
+    border: 2px solid var(--border-soft);
+    border-radius: 18px;
+    padding: 6px;
+    box-shadow: 
+      0 6px 24px var(--shadow-warm),
+      inset 0 1px 0 rgba(255,255,255,0.8);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tama-canvas {
+    display: block;
+    border-radius: 12px;
+    background: #fdfcf9;
+  }
+
+  /* Overlay */
+  .tama-overlay {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    border-radius: 12px;
+    background: rgba(250, 248, 243, 0.97);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .tama-overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .tama-overlay-icon {
+    font-size: 4rem;
+    margin-bottom: 16px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .tama-overlay-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 0 0 14px;
+  }
+
+  .tama-overlay-text {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin: 0 0 24px;
+    line-height: 1.7;
+    max-width: 400px;
+  }
+
+  .tama-overlay-hint {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin: 16px 0 0;
+    padding: 10px 18px;
+    background: #f0ebe0;
+    border-radius: 8px;
+  }
+
+  .tama-btn-primary {
+    border: none;
+    border-radius: 10px;
+    padding: 14px 32px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(107, 142, 107, 0.35);
+  }
+
+  .tama-btn-primary:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(107, 142, 107, 0.4);
+  }
+
+  .tama-btn-primary:active {
+    transform: translateY(0);
+  }
+
+  /* Кнопки действий */
+  .tama-actions {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+  }
+
+  @media (max-width: 650px) {
+    .tama-actions {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 380px) {
+    .tama-actions {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .tama-action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    color: var(--text-dark);
+    font-family: inherit;
+    box-shadow: 0 2px 8px var(--shadow-warm);
+  }
+
+  .tama-action-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #f0f5f0;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 16px var(--shadow-warm);
+  }
+
+  .tama-action-btn:active:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .tama-action-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .tama-action-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--accent-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 3px 10px rgba(212, 175, 55, 0.3);
+    transition: all 0.25s ease;
+  }
+
+  .tama-action-btn:hover:not(:disabled) .tama-action-icon {
+    background: var(--accent-gold-light);
+    transform: scale(1.08);
+    box-shadow: 0 4px 14px rgba(212, 175, 55, 0.4);
+  }
+
+  .tama-action-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  /* Адаптивность */
+  @media (max-width: 600px) {
+    .tama-container {
+      padding: 20px 14px;
+      border-radius: 14px;
+    }
+
+    .tama-title {
+      font-size: 2rem;
+    }
+
+    .tama-stat-card {
+      padding: 12px;
+    }
+
+    .tama-action-btn {
+      padding: 12px 8px;
+    }
+
+    .tama-action-icon {
+      width: 40px;
+      height: 40px;
+      font-size: 1.2rem;
+    }
+
+    .tama-action-label {
+      font-size: 0.7rem;
+    }
+  }
+</style>
+
+<div class="tama-container" id="tamaContainer">
+  <header class="tama-header">
+    <h2 class="tama-title">Вырасти бухгалтера</h2>
+    <p class="tama-subtitle">Заботься о своём виртуальном помощнике</p>
+  </header>
+
+  <!-- Статы -->
+  <div class="tama-stats">
+    <div class="tama-stat-card" data-stat="hunger">
+      <div class="tama-stat-header">
+        <span class="tama-stat-icon">🍲</span>
+        <span class="tama-stat-label">Голод</span>
+      </div>
+      <div class="tama-stat-bar-bg">
+        <div class="tama-stat-bar-fill" id="barHunger" style="width: 20%"></div>
+      </div>
+      <div class="tama-stat-value"><span id="valHunger">20</span>%</div>
+    </div>
+    <div class="tama-stat-card" data-stat="happiness">
+      <div class="tama-stat-header">
+        <span class="tama-stat-icon">😊</span>
+        <span class="tama-stat-label">Счастье</span>
+      </div>
+      <div class="tama-stat-bar-bg">
+        <div class="tama-stat-bar-fill" id="barHappiness" style="width: 70%"></div>
+      </div>
+      <div class="tama-stat-value"><span id="valHappiness">70</span>%</div>
+    </div>
+    <div class="tama-stat-card" data-stat="health">
+      <div class="tama-stat-header">
+        <span class="tama-stat-icon">❤️</span>
+        <span class="tama-stat-label">Здоровье</span>
+      </div>
+      <div class="tama-stat-bar-bg">
+        <div class="tama-stat-bar-fill" id="barHealth" style="width: 85%"></div>
+      </div>
+      <div class="tama-stat-value"><span id="valHealth">85</span>%</div>
+    </div>
+    <div class="tama-stat-card" data-stat="energy">
+      <div class="tama-stat-header">
+        <span class="tama-stat-icon">⚡</span>
+        <span class="tama-stat-label">Энергия</span>
+      </div>
+      <div class="tama-stat-bar-bg">
+        <div class="tama-stat-bar-fill" id="barEnergy" style="width: 60%"></div>
+      </div>
+      <div class="tama-stat-value"><span id="valEnergy">60</span>%</div>
+    </div>
+    <div class="tama-stat-card" data-stat="knowledge">
+      <div class="tama-stat-header">
+        <span class="tama-stat-icon">📚</span>
+        <span class="tama-stat-label">Знания</span>
+      </div>
+      <div class="tama-stat-bar-bg">
+        <div class="tama-stat-bar-fill" id="barKnowledge" style="width: 45%"></div>
+      </div>
+      <div class="tama-stat-value"><span id="valKnowledge">45</span>%</div>
+    </div>
+    <div class="tama-stat-card" data-stat="career">
+      <div class="tama-stat-header">
+        <span class="tama-stat-icon">📈</span>
+        <span class="tama-stat-label">Карьера</span>
+      </div>
+      <div class="tama-stat-bar-bg">
+        <div class="tama-stat-bar-fill" id="barCareer" style="width: 30%"></div>
+      </div>
+      <div class="tama-stat-value"><span id="valCareer">30</span>%</div>
+    </div>
+  </div>
+
+  <!-- Статус -->
+  <div class="tama-status">
+    <span id="statusText">Бухгалтер спокоен и готов к работе</span> • 
+    Настроение: <span class="tama-status-mood" id="moodText">😌 Нейтральный</span>
+  </div>
+
+  <!-- Canvas -->
+  <div class="tama-canvas-wrapper">
+    <div class="tama-canvas-frame">
+      <canvas class="tama-canvas" id="tamaCanvas" width="800" height="400"></canvas>
+      
+      <!-- Onboarding overlay -->
+      <div class="tama-overlay visible" id="onboardingOverlay">
+        <div class="tama-overlay-icon">📊</div>
+        <div class="tama-overlay-title">Привет!</div>
+        <p class="tama-overlay-text">
+          Вырасти своего бухгалтера!<br>
+          Корми его, давай отдыхать, учи новому и помогай строить карьеру.<br>
+          Следи за показателями — счастливый бухгалтер работает лучше!
+        </p>
+        <button class="tama-btn-primary" id="startBtn">Начать 🌟</button>
+        <p class="tama-overlay-hint">Показатели меняются со временем — не забывай заботиться!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Кнопки действий -->
+  <div class="tama-actions">
+    <button class="tama-action-btn" data-action="feed" title="Покормить бухгалтера">
+      <div class="tama-action-icon">🍱</div>
+      <span class="tama-action-label">Покушать</span>
+    </button>
+    <button class="tama-action-btn" data-action="rest" title="Дать отдохнуть">
+      <div class="tama-action-icon">☕</div>
+      <span class="tama-action-label">Отдохнуть</span>
+    </button>
+    <button class="tama-action-btn" data-action="selfcare" title="Заняться собой">
+      <div class="tama-action-icon">🧘</div>
+      <span class="tama-action-label">Заняться собой</span>
+    </button>
+    <button class="tama-action-btn" data-action="fun" title="Развеселить">
+      <div class="tama-action-icon">😆</div>
+      <span class="tama-action-label">Посмеяться</span>
+    </button>
+    <button class="tama-action-btn" data-action="study" title="Учиться">
+      <div class="tama-action-icon">📖</div>
+      <span class="tama-action-label">Учиться</span>
+    </button>
+    <button class="tama-action-btn" data-action="work" title="Работать">
+      <div class="tama-action-icon">💼</div>
+      <span class="tama-action-label">Работать</span>
+    </button>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // === КОНСТАНТЫ ===
+  const CANVAS_WIDTH = 800;
+  const CANVAS_HEIGHT = 400;
+  const STORAGE_KEY = 'tama_accountant_v2';
+  const DECAY_INTERVAL = 25000; // 25 секунд
+
+  // === DOM ===
+  const canvas = document.getElementById('tamaCanvas');
+  const ctx = canvas.getContext('2d');
+  const onboardingOverlay = document.getElementById('onboardingOverlay');
+  const startBtn = document.getElementById('startBtn');
+  const statusText = document.getElementById('statusText');
+  const moodText = document.getElementById('moodText');
+
+  // Элементы статов
+  const statElements = {
+    hunger: { bar: document.getElementById('barHunger'), val: document.getElementById('valHunger'), card: document.querySelector('[data-stat="hunger"]') },
+    happiness: { bar: document.getElementById('barHappiness'), val: document.getElementById('valHappiness'), card: document.querySelector('[data-stat="happiness"]') },
+    health: { bar: document.getElementById('barHealth'), val: document.getElementById('valHealth'), card: document.querySelector('[data-stat="health"]') },
+    energy: { bar: document.getElementById('barEnergy'), val: document.getElementById('valEnergy'), card: document.querySelector('[data-stat="energy"]') },
+    knowledge: { bar: document.getElementById('barKnowledge'), val: document.getElementById('valKnowledge'), card: document.querySelector('[data-stat="knowledge"]') },
+    career: { bar: document.getElementById('barCareer'), val: document.getElementById('valCareer'), card: document.querySelector('[data-stat="career"]') }
+  };
+
+  // === СОСТОЯНИЕ ===
+  let state = {
+    stats: {
+      hunger: 20,      // 0 = сытый, 100 = голодный
+      happiness: 70,
+      health: 85,
+      energy: 60,
+      knowledge: 45,
+      career: 30
+    },
+    lastUpdate: Date.now(),
+    onboardingDone: false,
+    currentAction: null,
+    actionEndTime: 0
+  };
+
+  let animationId = null;
+  let gameTime = 0;
+  let lastTime = 0;
+  let currentMood = 'neutral';
+
+  // Анимация персонажа
+  let breathePhase = 0;
+  let blinkTimer = 0;
+  let isBlinking = false;
+  let idlePhase = 0;
+
+  // Декорации
+  let floatingItems = [];
+  let deskItems = [];
+
+  // === ФУНКЦИЯ ОТРИСОВКИ БУХГАЛТЕРА ===
+  function drawAccountant(ctx, x, y, mood = 'neutral') {
+    // Цвета
+    const skin = '#f8d9a6';
+    const jacket = '#5a6b6b';
+    const vest = '#d4a574';
+    const glassesFrame = '#2d3748';
+    const eye = '#2d3748';
+    const mouthHappy = '#c53030';
+    const mouthTired = '#718096';
+    const hair = '#553c2d';
+
+    ctx.save();
+
+    // === ТЕЛО ===
+    // Пиджак (основа)
+    ctx.fillStyle = jacket;
+    ctx.beginPath();
+    ctx.moveTo(x - 20, y + 80);
+    ctx.lineTo(x - 15, y + 40);
+    ctx.lineTo(x + 15, y + 40);
+    ctx.lineTo(x + 20, y + 80);
+    ctx.closePath();
+    ctx.fill();
+
+    // Жилет
+    ctx.fillStyle = vest;
+    ctx.beginPath();
+    ctx.moveTo(x - 12, y + 80);
+    ctx.lineTo(x - 8, y + 45);
+    ctx.lineTo(x + 8, y + 45);
+    ctx.lineTo(x + 12, y + 80);
+    ctx.closePath();
+    ctx.fill();
+
+    // Пуговицы
+    ctx.fillStyle = '#4a5568';
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      ctx.arc(x, y + 55 + i * 10, 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // === ГОЛОВА ===
+    // Голова (круглая, мягкая)
+    ctx.fillStyle = skin;
+    ctx.beginPath();
+    ctx.arc(x, y + 20, 18, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Волосы (мягкие, короткие)
+    ctx.fillStyle = hair;
+    ctx.beginPath();
+    ctx.arc(x, y + 12, 16, Math.PI, 0);
+    ctx.lineTo(x + 14, y + 18);
+    ctx.lineTo(x - 14, y + 18);
+    ctx.closePath();
+    ctx.fill();
+
+    // Уши
+    ctx.fillStyle = skin;
+    ctx.beginPath();
+    ctx.arc(x - 16, y + 20, 4, 0, Math.PI * 2);
+    ctx.arc(x + 16, y + 20, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // === ОЧКИ ===
+    // Левая оправа
+    ctx.strokeStyle = glassesFrame;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(x - 6, y + 20, 6, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Правая оправа
+    ctx.beginPath();
+    ctx.arc(x + 6, y + 20, 6, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Перемычка
+    ctx.beginPath();
+    ctx.moveTo(x - 3, y + 20);
+    ctx.lineTo(x + 3, y + 20);
+    ctx.stroke();
+
+    // Дужки
+    ctx.beginPath();
+    ctx.moveTo(x - 12, y + 20);
+    ctx.lineTo(x - 18, y + 24);
+    ctx.moveTo(x + 12, y + 20);
+    ctx.lineTo(x + 18, y + 24);
+    ctx.stroke();
+
+    // === ГЛАЗА ===
+    if (mood === 'happy') {
+      // Сияющие глаза
+      ctx.fillStyle = '#48bb78';
+      ctx.beginPath();
+      ctx.arc(x - 6, y + 20, 4, 0, Math.PI * 2);
+      ctx.arc(x + 6, y + 20, 4, 0, Math.PI * 2);
+      ctx.fill();
+      // Блики
+      ctx.fillStyle = 'white';
+      ctx.beginPath();
+      ctx.arc(x - 5, y + 19, 1.5, 0, Math.PI * 2);
+      ctx.arc(x + 7, y + 19, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (mood === 'tired') {
+      // Прищуренные глаза
+      ctx.strokeStyle = eye;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(x - 6, y + 22, 4, 0.2, Math.PI - 0.2, false);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x + 6, y + 22, 4, 0.2, Math.PI - 0.2, false);
+      ctx.stroke();
+    } else if (isBlinking) {
+      // Закрытые глаза при моргании
+      ctx.strokeStyle = eye;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x - 9, y + 20);
+      ctx.lineTo(x - 3, y + 20);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x + 3, y + 20);
+      ctx.lineTo(x + 9, y + 20);
+      ctx.stroke();
+    } else {
+      // Нейтральные
+      ctx.fillStyle = eye;
+      ctx.beginPath();
+      ctx.arc(x - 6, y + 20, 3, 0, Math.PI * 2);
+      ctx.arc(x + 6, y + 20, 3, 0, Math.PI * 2);
+      ctx.fill();
+      // Небольшие блики
+      ctx.fillStyle = 'white';
+      ctx.beginPath();
+      ctx.arc(x - 5, y + 19, 1, 0, Math.PI * 2);
+      ctx.arc(x + 7, y + 19, 1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // === РОТ ===
+    ctx.lineWidth = 2;
+    if (mood === 'happy') {
+      ctx.strokeStyle = mouthHappy;
+      ctx.beginPath();
+      ctx.arc(x, y + 30, 6, 0.2, Math.PI - 0.2);
+      ctx.stroke();
+    } else if (mood === 'tired') {
+      ctx.strokeStyle = mouthTired;
+      ctx.beginPath();
+      ctx.moveTo(x - 5, y + 32);
+      ctx.lineTo(x + 5, y + 32);
+      ctx.stroke();
+    } else if (mood === 'stressed') {
+      ctx.strokeStyle = '#e53e3e';
+      ctx.beginPath();
+      ctx.arc(x, y + 34, 5, Math.PI + 0.2, Math.PI * 2 - 0.2, true);
+      ctx.stroke();
+    } else {
+      // Нейтральный
+      ctx.strokeStyle = '#808080';
+      ctx.beginPath();
+      ctx.arc(x, y + 31, 5, 0.3, Math.PI - 0.3);
+      ctx.stroke();
+    }
+
+    // === РУКИ ===
+    ctx.fillStyle = jacket;
+    ctx.beginPath();
+    ctx.arc(x - 22, y + 60, 8, 0, Math.PI * 2);
+    ctx.arc(x + 22, y + 60, 8, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  // === ИНИЦИАЛИЗАЦИЯ ===
+  function init() {
+    loadState();
+    initDeskItems();
+    updateUI();
+    
+    if (!state.onboardingDone) {
+      onboardingOverlay.classList.add('visible');
+    } else {
+      startGame();
+    }
+    
+    // События
+    startBtn.addEventListener('click', () => {
+      state.onboardingDone = true;
+      saveState();
+      onboardingOverlay.classList.remove('visible');
+      startGame();
+    });
+    
+    document.querySelectorAll('.tama-action-btn').forEach(btn => {
+      btn.addEventListener('click', () => handleAction(btn.dataset.action));
+    });
+    
+    // Автосохранение
+    setInterval(saveState, 10000);
+    
+    // Decay статов
+    setInterval(decayStats, DECAY_INTERVAL);
+    
+    // Resize
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+  }
+
+  function initDeskItems() {
+    // Предметы на столе
+    deskItems = [
+      { type: 'plant', x: 120, y: 280 },
+      { type: 'lamp', x: 680, y: 250 },
+      { type: 'papers', x: 550, y: 310 },
+      { type: 'mug', x: 250, y: 320 },
+      { type: 'calculator', x: 600, y: 330 }
+    ];
+  }
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        state = { ...state, ...parsed };
+        
+        // Расчёт decay за время отсутствия
+        const elapsed = Date.now() - state.lastUpdate;
+        const periods = Math.floor(elapsed / DECAY_INTERVAL);
+        
+        if (periods > 0) {
+          applyDecay(periods);
+        }
+      }
+    } catch (e) {
+      console.error('Ошибка загрузки:', e);
+    }
+  }
+
+  function saveState() {
+    state.lastUpdate = Date.now();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      console.error('Ошибка сохранения:', e);
+    }
+  }
+
+  function applyDecay(periods) {
+    const s = state.stats;
+    // Голод растёт (0 = сытый, 100 = голодный)
+    s.hunger = Math.min(100, s.hunger + periods * 3);
+    s.happiness = Math.max(0, s.happiness - periods * 2);
+    s.health = Math.max(0, s.health - periods * 1);
+    s.energy = Math.max(0, s.energy - periods * 2);
+    // Знания и карьера не убывают
+  }
+
+  function decayStats() {
+    const s = state.stats;
+    
+    // Голод растёт
+    s.hunger = Math.min(100, s.hunger + 3);
+    
+    // Остальные убывают
+    s.happiness = Math.max(0, s.happiness - 2);
+    s.energy = Math.max(0, s.energy - 2);
+    s.health = Math.max(0, s.health - 1);
+    
+    // Если голодный или без энергии — здоровье падает быстрее
+    if (s.hunger > 70 || s.energy < 20) {
+      s.health = Math.max(0, s.health - 1);
+    }
+    
+    updateUI();
+    saveState();
+  }
+
+  // === ДЕЙСТВИЯ ===
+
+  function handleAction(action) {
+    if (state.currentAction) return;
+    
+    const btn = document.querySelector(`[data-action="${action}"]`);
+    if (btn) btn.disabled = true;
+    
+    state.currentAction = action;
+    const duration = 2500;
+    state.actionEndTime = Date.now() + duration;
+    
+    // Эффекты действий
+    const effects = {
+      feed: { hunger: -25, energy: 5, happiness: 5 },
+      rest: { energy: 25, happiness: 10, health: 5 },
+      selfcare: { health: 20, happiness: 10, energy: -5 },
+      fun: { happiness: 25, energy: -5 },
+      study: { knowledge: 15, energy: -10, happiness: -3 },
+      work: { career: 10, knowledge: 5, energy: -15, happiness: -5, hunger: 5 }
+    };
+    
+    const messages = {
+      feed: '🍱 Вкусный обед...',
+      rest: '☕ Кофе-брейк...',
+      selfcare: '🧘 Медитация...',
+      fun: '😆 Смотрим мемы...',
+      study: '📖 Изучаем законы...',
+      work: '💼 Готовим отчёт...'
+    };
+    
+    statusText.textContent = messages[action] || 'Занят...';
+    
+    // Плавающие иконки
+    spawnFloatingItems(action);
+    
+    setTimeout(() => {
+      applyEffects(effects[action]);
+      state.currentAction = null;
+      updateUI();
+      if (btn) btn.disabled = false;
+    }, duration);
+  }
+
+  function applyEffects(effects) {
+    const s = state.stats;
+    for (const [key, value] of Object.entries(effects)) {
+      if (s.hasOwnProperty(key)) {
+        s[key] = Math.max(0, Math.min(100, s[key] + value));
+      }
+    }
+    saveState();
+  }
+
+  function spawnFloatingItems(action) {
+    const icons = {
+      feed: ['🍱', '🍜', '🥗', '🍵'],
+      rest: ['☕', '💤', '🛋️', '😴'],
+      selfcare: ['🧘', '💆', '🌿', '✨'],
+      fun: ['😆', '😂', '🎉', '🎮'],
+      study: ['📖', '📚', '✏️', '💡'],
+      work: ['💼', '📊', '📑', '💰']
+    };
+    
+    const set = icons[action] || ['⭐'];
+    for (let i = 0; i < 4; i++) {
+      floatingItems.push({
+        icon: set[Math.floor(Math.random() * set.length)],
+        x: 350 + Math.random() * 100,
+        y: 220,
+        vx: (Math.random() - 0.5) * 1.5,
+        vy: -1.5 - Math.random(),
+        life: 1,
+        size: 20 + Math.random() * 12
+      });
+    }
+  }
+
+  // === UI ===
+
+  function updateUI() {
+    const s = state.stats;
+    
+    for (const [key, value] of Object.entries(s)) {
+      const el = statElements[key];
+      if (el) {
+        // Для голода: 0 = сытый (полная шкала), 100 = голодный (пустая)
+        const displayValue = key === 'hunger' ? (100 - value) : value;
+        el.bar.style.width = displayValue + '%';
+        el.val.textContent = Math.round(displayValue);
+        
+        // Критические значения
+        const isCritical = key === 'hunger' ? value > 70 : value < 25;
+        if (isCritical) {
+          el.card.classList.add('critical');
+        } else {
+          el.card.classList.remove('critical');
+        }
+      }
+    }
+    
+    updateMood();
+    
+    if (!state.currentAction) {
+      statusText.textContent = getMoodMessage();
+    }
+  }
+
+  function updateMood() {
+    const s = state.stats;
+    
+    // Логика определения настроения
+    if (s.happiness > 80 && s.energy > 50 && s.hunger < 30) {
+      currentMood = 'happy';
+      moodText.textContent = '😊 Счастлив';
+    } else if (s.energy < 30 || s.hunger > 70) {
+      currentMood = 'tired';
+      moodText.textContent = '😓 Устал';
+    } else if (s.health < 30 || (s.happiness < 30 && s.energy < 40)) {
+      currentMood = 'stressed';
+      moodText.textContent = '😰 Стресс';
+    } else {
+      currentMood = 'neutral';
+      moodText.textContent = '😌 Спокоен';
+    }
+  }
+
+  function getMoodMessage() {
+    const s = state.stats;
+    
+    if (s.hunger > 70) return 'Бухгалтер голоден! Покормите его';
+    if (s.energy < 25) return 'Бухгалтер устал — дайте отдохнуть';
+    if (s.happiness < 25) return 'Бухгалтеру грустно — развеселите его';
+    if (s.health < 25) return 'Здоровье низкое — нужен отдых';
+    
+    if (currentMood === 'happy') return 'Бухгалтер счастлив и полон сил!';
+    if (currentMood === 'tired') return 'Бухгалтер немного устал...';
+    if (currentMood === 'stressed') return 'Бухгалтеру нужна ваша забота';
+    return 'Бухгалтер спокоен и готов к работе';
+  }
+
+  // === ОТРИСОВКА ===
+
+  function startGame() {
+    lastTime = performance.now();
+    animationId = requestAnimationFrame(gameLoop);
+  }
+
+  function gameLoop(timestamp) {
+    const deltaTime = Math.min(timestamp - lastTime, 50);
+    lastTime = timestamp;
+    gameTime += deltaTime;
+    
+    update(deltaTime);
+    render();
+    
+    animationId = requestAnimationFrame(gameLoop);
+  }
+
+  function update(deltaTime) {
+    // Моргание
+    blinkTimer += deltaTime;
+    if (!isBlinking && blinkTimer > 3500 + Math.random() * 2000) {
+      isBlinking = true;
+      blinkTimer = 0;
+    }
+    if (isBlinking && blinkTimer > 150) {
+      isBlinking = false;
+      blinkTimer = 0;
+    }
+    
+    // Дыхание и idle
+    breathePhase += deltaTime * 0.002;
+    idlePhase += deltaTime * 0.001;
+    
+    // Плавающие предметы
+    floatingItems = floatingItems.filter(item => {
+      item.x += item.vx;
+      item.y += item.vy;
+      item.vy += 0.02;
+      item.life -= deltaTime * 0.001;
+      return item.life > 0;
+    });
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+    
+    drawBackground();
+    drawDesk();
+    drawDeskItems();
+    drawCharacterWithAnimation();
+    drawFloatingItems();
+  }
+
+  function drawBackground() {
+    // Мягкий градиент стены
+    const wallGrad = ctx.createLinearGradient(0, 0, 0, 280);
+    wallGrad.addColorStop(0, '#e8e2d4');
+    wallGrad.addColorStop(1, '#ddd6c6');
+    ctx.fillStyle = wallGrad;
+    ctx.fillRect(0, 0, CANVAS_WIDTH, 280);
+    
+    // Текстура стены (тонкие линии)
+    ctx.strokeStyle = 'rgba(0,0,0,0.03)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 15; i++) {
+      const y = i * 20;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(CANVAS_WIDTH, y);
+      ctx.stroke();
+    }
+    
+    // Рамка на стене
+    drawWallFrame(350, 50, 100, 80);
+    
+    // Часы
+    drawWallClock(650, 80);
+    
+    // Окно
+    drawWindow(100, 40);
+  }
+
+  function drawWallFrame(x, y, w, h) {
+    // Рамка
+    ctx.fillStyle = '#8b7355';
+    ctx.fillRect(x - 5, y - 5, w + 10, h + 10);
+    
+    // Внутренняя часть (картина)
+    ctx.fillStyle = '#f0e8d8';
+    ctx.fillRect(x, y, w, h);
+    
+    // Простой пейзаж
+    ctx.fillStyle = '#87a987';
+    ctx.beginPath();
+    ctx.moveTo(x, y + h);
+    ctx.lineTo(x + w * 0.3, y + h * 0.5);
+    ctx.lineTo(x + w * 0.6, y + h * 0.7);
+    ctx.lineTo(x + w, y + h * 0.4);
+    ctx.lineTo(x + w, y + h);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Небо
+    ctx.fillStyle = '#b8cce8';
+    ctx.fillRect(x, y, w, h * 0.4);
+  }
+
+  function drawWallClock(x, y) {
+    // Корпус часов
+    ctx.fillStyle = '#6b5344';
+    ctx.beginPath();
+    ctx.arc(x, y, 28, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Циферблат
+    ctx.fillStyle = '#f5f0e6';
+    ctx.beginPath();
+    ctx.arc(x, y, 24, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Деления
+    ctx.fillStyle = '#4a4a4a';
+    for (let i = 0; i < 12; i++) {
+      const angle = (i * Math.PI * 2) / 12 - Math.PI / 2;
+      const r = 20;
+      ctx.beginPath();
+      ctx.arc(x + Math.cos(angle) * r, y + Math.sin(angle) * r, 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    
+    // Стрелки
+    const now = new Date();
+    const hours = now.getHours() % 12;
+    const minutes = now.getMinutes();
+    
+    // Часовая
+    const hourAngle = ((hours + minutes / 60) * Math.PI * 2) / 12 - Math.PI / 2;
+    ctx.strokeStyle = '#2d3748';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + Math.cos(hourAngle) * 12, y + Math.sin(hourAngle) * 12);
+    ctx.stroke();
+    
+    // Минутная
+    const minAngle = (minutes * Math.PI * 2) / 60 - Math.PI / 2;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + Math.cos(minAngle) * 16, y + Math.sin(minAngle) * 16);
+    ctx.stroke();
+    
+    // Центр
+    ctx.fillStyle = '#d4af37';
+    ctx.beginPath();
+    ctx.arc(x, y, 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawWindow(x, y) {
+    // Рама окна
+    ctx.fillStyle = '#d4c4a8';
+    ctx.fillRect(x, y, 120, 150);
+    
+    // Стекло (небо)
+    const skyGrad = ctx.createLinearGradient(x + 5, y + 5, x + 5, y + 145);
+    skyGrad.addColorStop(0, '#87ceeb');
+    skyGrad.addColorStop(1, '#e0f0ff');
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(x + 5, y + 5, 110, 140);
+    
+    // Солнце
+    ctx.fillStyle = '#ffd700';
+    ctx.beginPath();
+    ctx.arc(x + 90, y + 40, 18, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Облако
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.beginPath();
+    ctx.arc(x + 40, y + 60, 12, 0, Math.PI * 2);
+    ctx.arc(x + 55, y + 55, 15, 0, Math.PI * 2);
+    ctx.arc(x + 70, y + 62, 10, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Перекладины окна
+    ctx.fillStyle = '#c4b498';
+    ctx.fillRect(x + 58, y + 5, 4, 140);
+    ctx.fillRect(x + 5, y + 72, 110, 4);
+    
+    // Подоконник
+    ctx.fillStyle = '#b8a888';
+    ctx.fillRect(x - 5, y + 150, 130, 12);
+  }
+
+  function drawDesk() {
+    // Поверхность стола
+    const deskGrad = ctx.createLinearGradient(0, 280, 0, 350);
+    deskGrad.addColorStop(0, '#a08060');
+    deskGrad.addColorStop(0.3, '#8b6f4f');
+    deskGrad.addColorStop(1, '#705840');
+    ctx.fillStyle = deskGrad;
+    ctx.fillRect(0, 280, CANVAS_WIDTH, 70);
+    
+    // Текстура дерева
+    ctx.strokeStyle = 'rgba(60, 40, 20, 0.1)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 8; i++) {
+      ctx.beginPath();
+      ctx.moveTo(0, 290 + i * 8);
+      ctx.lineTo(CANVAS_WIDTH, 290 + i * 8);
+      ctx.stroke();
+    }
+    
+    // Передняя часть стола
+    ctx.fillStyle = '#6b5840';
+    ctx.fillRect(0, 350, CANVAS_WIDTH, 50);
+    
+    // Тень под столом
+    ctx.fillStyle = 'rgba(0,0,0,0.2)';
+    ctx.fillRect(0, 350, CANVAS_WIDTH, 5);
+  }
+
+  function drawDeskItems() {
+    deskItems.forEach(item => {
+      if (item.type === 'plant') drawPlant(item.x, item.y);
+      if (item.type === 'lamp') drawLamp(item.x, item.y);
+      if (item.type === 'papers') drawPapers(item.x, item.y);
+      if (item.type === 'mug') drawMug(item.x, item.y);
+      if (item.type === 'calculator') drawCalculator(item.x, item.y);
+    });
+  }
+
+  function drawPlant(x, y) {
+    // Горшок
+    ctx.fillStyle = '#c9764a';
+    ctx.beginPath();
+    ctx.moveTo(x - 15, y);
+    ctx.lineTo(x + 15, y);
+    ctx.lineTo(x + 12, y + 25);
+    ctx.lineTo(x - 12, y + 25);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Ободок горшка
+    ctx.fillStyle = '#b86840';
+    ctx.fillRect(x - 16, y - 3, 32, 6);
+    
+    // Земля
+    ctx.fillStyle = '#4a3728';
+    ctx.beginPath();
+    ctx.ellipse(x, y + 2, 12, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Растение
+    ctx.fillStyle = '#5a8a5a';
+    const sway = Math.sin(gameTime * 0.001) * 2;
+    
+    // Стебель
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.quadraticCurveTo(x + sway, y - 25, x + sway * 0.5, y - 45);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#4a7a4a';
+    ctx.stroke();
+    
+    // Листья
+    ctx.fillStyle = '#6b9b6b';
+    ctx.beginPath();
+    ctx.ellipse(x - 8 + sway * 0.5, y - 30, 10, 5, -0.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(x + 10 + sway * 0.5, y - 35, 12, 6, 0.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(x - 5 + sway * 0.5, y - 42, 8, 4, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawLamp(x, y) {
+    // Основание
+    ctx.fillStyle = '#4a4a4a';
+    ctx.beginPath();
+    ctx.ellipse(x, y + 45, 20, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Ножка
+    ctx.fillStyle = '#5a5a5a';
+    ctx.fillRect(x - 4, y, 8, 45);
+    
+    // Абажур
+    ctx.fillStyle = '#d4af37';
+    ctx.beginPath();
+    ctx.moveTo(x - 25, y);
+    ctx.lineTo(x + 25, y);
+    ctx.lineTo(x + 18, y - 35);
+    ctx.lineTo(x - 18, y - 35);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Свет от лампы
+    ctx.fillStyle = 'rgba(255, 240, 200, 0.15)';
+    ctx.beginPath();
+    ctx.moveTo(x - 25, y);
+    ctx.lineTo(x + 25, y);
+    ctx.lineTo(x + 40, y + 50);
+    ctx.lineTo(x - 40, y + 50);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawPapers(x, y) {
+    // Стопка бумаг
+    for (let i = 0; i < 4; i++) {
+      ctx.fillStyle = i % 2 === 0 ? '#f8f8f5' : '#f0f0ea';
+      ctx.save();
+      ctx.translate(x, y + i * 3);
+      ctx.rotate((Math.random() - 0.5) * 0.1);
+      ctx.fillRect(-25, -2, 50, 35);
+      ctx.restore();
+      
+      // Линии текста
+      ctx.fillStyle = '#c0c0c0';
+      for (let j = 0; j < 4; j++) {
+        ctx.fillRect(x - 20, y + i * 3 + 5 + j * 7, 40, 2);
+      }
+    }
+  }
+
+  function drawMug(x, y) {
+    // Тело кружки
+    ctx.fillStyle = '#f5f0e6';
+    ctx.beginPath();
+    ctx.moveTo(x - 12, y);
+    ctx.lineTo(x + 12, y);
+    ctx.lineTo(x + 10, y + 28);
+    ctx.quadraticCurveTo(x, y + 32, x - 10, y + 28);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Ручка
+    ctx.strokeStyle = '#f5f0e6';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(x + 18, y + 14, 8, -Math.PI * 0.5, Math.PI * 0.5);
+    ctx.stroke();
+    
+    // Кофе внутри
+    ctx.fillStyle = '#5c3a21';
+    ctx.beginPath();
+    ctx.ellipse(x, y + 4, 10, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Пар
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+    ctx.lineWidth = 2;
+    const steamOffset = Math.sin(gameTime * 0.003);
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      ctx.moveTo(x - 5 + i * 5, y - 2);
+      ctx.quadraticCurveTo(x - 5 + i * 5 + steamOffset * 3, y - 12, x - 5 + i * 5, y - 20);
+      ctx.stroke();
+    }
+  }
+
+  function drawCalculator(x, y) {
+    // Корпус
+    ctx.fillStyle = '#3a3a3a';
+    ctx.beginPath();
+    ctx.roundRect(x - 18, y, 36, 50, 4);
+    ctx.fill();
+    
+    // Экран
+    ctx.fillStyle = '#a8c8a8';
+    ctx.fillRect(x - 14, y + 5, 28, 12);
+    
+    // Кнопки
+    ctx.fillStyle = '#5a5a5a';
+    for (let row = 0; row < 4; row++) {
+      for (let col = 0; col < 3; col++) {
+        ctx.beginPath();
+        ctx.roundRect(x - 12 + col * 10, y + 22 + row * 7, 8, 5, 1);
+        ctx.fill();
+      }
+    }
+  }
+
+  function drawCharacterWithAnimation() {
+    const breathe = Math.sin(breathePhase) * 2;
+    const idle = Math.sin(idlePhase) * 1.5;
+    
+    // Тень под персонажем
+    ctx.fillStyle = 'rgba(0,0,0,0.15)';
+    ctx.beginPath();
+    ctx.ellipse(400, 350, 30, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Персонаж с анимацией дыхания
+    drawAccountant(ctx, 400, 200 + breathe + idle, currentMood);
+    
+    // Эффекты в зависимости от действия
+    if (state.currentAction) {
+      drawActionEffect(state.currentAction);
+    }
+  }
+
+  function drawActionEffect(action) {
+    const time = gameTime * 0.005;
+    
+    if (action === 'study' || action === 'work') {
+      // Капли пота при работе
+      ctx.fillStyle = 'rgba(100, 150, 200, 0.6)';
+      const dropY = 185 + (time % 1) * 20;
+      ctx.beginPath();
+      ctx.ellipse(420, dropY, 3, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    
+    if (action === 'fun') {
+      // Звёздочки счастья
+      ctx.fillStyle = '#d4af37';
+      for (let i = 0; i < 3; i++) {
+        const angle = time + i * 2;
+        const px = 400 + Math.cos(angle) * 40;
+        const py = 180 + Math.sin(angle * 0.7) * 20;
+        drawStar(px, py, 5);
+      }
+    }
+    
+    if (action === 'rest') {
+      // ZZZ
+      ctx.fillStyle = '#6b8e6b';
+      ctx.font = 'bold 16px Cormorant Garamond';
+      const offset = Math.sin(time) * 3;
+      ctx.fillText('Z', 430, 170 + offset);
+      ctx.font = 'bold 14px Cormorant Garamond';
+      ctx.fillText('z', 445, 160 + offset * 0.7);
+      ctx.font = 'bold 12px Cormorant Garamond';
+      ctx.fillText('z', 455, 152 + offset * 0.5);
+    }
+  }
+
+  function drawStar(x, y, size) {
+    ctx.beginPath();
+    for (let i = 0; i < 5; i++) {
+      const angle = (i * 4 * Math.PI) / 5 - Math.PI / 2;
+      const px = x + Math.cos(angle) * size;
+      const py = y + Math.sin(angle) * size;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawFloatingItems() {
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    
+    floatingItems.forEach(item => {
+      ctx.globalAlpha = item.life;
+      ctx.font = `${item.size}px serif`;
+      ctx.fillText(item.icon, item.x, item.y);
+    });
+    
+    ctx.globalAlpha = 1;
+  }
+
+  // === RESIZE ===
+
+  function resizeCanvas() {
+    const container = canvas.parentElement;
+    const maxWidth = container.clientWidth - 12;
+    
+    if (maxWidth < CANVAS_WIDTH) {
+      const scale = maxWidth / CANVAS_WIDTH;
+      canvas.style.width = maxWidth + 'px';
+      canvas.style.height = (CANVAS_HEIGHT * scale) + 'px';
+    } else {
+      canvas.style.width = '';
+      canvas.style.height = '';
+    }
+  }
+
+  // === ЗАПУСК ===
+  init();
+})();
+</script>
